@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Build your own game</title>
+    <meta
+      name="claude:search"
+      content="An interactive beginner coding course in HTML, CSS and JavaScript for Year 9. Students work through 14 short lessons, typing code from an example beside a live preview, and finish with a playable rocket tapping game. Includes read-aloud buttons, a word wall, a teacher guide and a Help button. Green and gold, large friendly type."
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Source+Code+Pro:wght@500;600&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <div class="in">
+        <a href="#home">Home</a><a href="#html">HTML</a><a href="#css">CSS</a
+        ><a href="#javascript">JavaScript</a><a href="#words">Word wall</a><a href="#teacher">Teacher guide</a
+        ><button type="button" id="viewbtn">My view</button><button type="button" id="helpbtn">Help</button>
+      </div>
+    </nav>
+    <dialog id="myview" aria-labelledby="myviewt">
+      <div class="hh">
+        <h2 id="myviewt">My view</h2>
+        <button type="button" id="viewx">Close</button>
+      </div>
+      <div class="hb" id="vopts"></div>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpt">
+      <div class="hh">
+        <h2 id="helpt">Help</h2>
+        <button type="button" id="helpx">Close</button>
+      </div>
+      <div class="hb" tabindex="-1">
+        <p>
+          A beginner course in HTML, CSS and JavaScript for Year 9 at Oak Hill School. Students type real code
+          and build one game, a little more in each lesson.
+        </p>
+        <ul>
+          <li>14 lessons of 45 minutes</li>
+          <li>Works in a web browser, with nothing to install</li>
+          <li>No student names, logins or passwords</li>
+        </ul>
+        <details open>
+          <summary>When something goes wrong</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say='Problem. Try this. No tick. Press Show my mistake. The gold parts are what to fix. Often it is a missing open angle bracket, slash, speech marks or semicolon. The next lesson is locked. All three steps need a tick. Go back to Make and finish them. The picture does not show. Check the name: rocket.png, star.png, ship.png or planet.png, in small letters. All the text went big. A closing tag is missing its slash. Use &lt;/h1&gt;. A colour does not change. Use the American spelling, color. Check the line ends with semicolon. The button does nothing. Check the button has id="tap" and the code ends with tapButton.onclick = go;. "Something in the JavaScript needs fixing". Count the brackets. Every open curly bracket needs a close curly bracket. Or press Undo. "Your page still needs..". Open the lesson it names, or press Use a ready-made page. The speaker makes no sound. Turn up the volume and turn off silent mode. If there is no speaker button, that browser has no reading voice. The work has gone. Check it is the same device and browser. If it is, press Use a ready-made page to carry on.'
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <table>
+            <thead>
+              <tr>
+                <th>Problem</th>
+                <th>Try this</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>No tick</td>
+                <td>
+                  Press <strong>Show my mistake</strong>. The gold parts are what to fix. Often it is a
+                  missing <code>&lt;</code>, <code>/</code>, <code>"</code> or <code>;</code>
+                </td>
+              </tr>
+              <tr>
+                <td>The next lesson is locked</td>
+                <td>All three steps need a tick. Go back to Make and finish them</td>
+              </tr>
+              <tr>
+                <td>The picture does not show</td>
+                <td>
+                  Check the name: <code>rocket.png</code>, <code>star.png</code>, <code>ship.png</code> or
+                  <code>planet.png</code>, in small letters
+                </td>
+              </tr>
+              <tr>
+                <td>All the text went big</td>
+                <td>A closing tag is missing its slash. Use <code>&lt;/h1&gt;</code></td>
+              </tr>
+              <tr>
+                <td>A colour does not change</td>
+                <td>
+                  Use the American spelling, <code>color</code>. Check the line ends with <code>;</code>
+                </td>
+              </tr>
+              <tr>
+                <td>The button does nothing</td>
+                <td>
+                  Check the button has <code>id="tap"</code> and the code ends with
+                  <code>tapButton.onclick = go;</code>
+                </td>
+              </tr>
+              <tr>
+                <td>"Something in the JavaScript needs fixing"</td>
+                <td>
+                  Count the brackets. Every <code>{</code> needs a <code>}</code>. Or press
+                  <strong>Undo</strong>
+                </td>
+              </tr>
+              <tr>
+                <td>"Your page still needs..."</td>
+                <td>Open the lesson it names, or press <strong>Use a ready-made page</strong></td>
+              </tr>
+              <tr>
+                <td>The speaker makes no sound</td>
+                <td>
+                  Turn up the volume and turn off silent mode. If there is no speaker button, that browser has
+                  no reading voice
+                </td>
+              </tr>
+              <tr>
+                <td>The work has gone</td>
+                <td>
+                  Check it is the same device and browser. If it is, press
+                  <strong>Use a ready-made page</strong> to carry on
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+        <details>
+          <summary>Quick start</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="Open the course and choose Lesson 1. Work through the five buttons at the top, from left to right. On Make, students read the example and type it into the dark code box. A tick appears when the code is right. “Your page”, next to the code, shows the result. On Reflect, tap Next lesson."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <ol>
+            <li>Open the course and choose <strong>Lesson 1</strong>.</li>
+            <li>Work through the five buttons at the top, from left to right.</li>
+            <li>On <strong>Make</strong>, students read the example and type it into the dark code box.</li>
+            <li>A tick appears when the code is right. “Your page”, next to the code, shows the result.</li>
+            <li>On <strong>Reflect</strong>, tap <strong>Next lesson</strong>.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>What is in the menu</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="Page. What it is for. Home. The finished game to play, and the way in to each part. HTML. Lessons 1 to 5 and their new words. CSS. Lessons 6 to 9 and their new words. JavaScript. Lessons 10 to 14 and their new words. Word wall. Every new word, with its meaning and a code example. Teacher guide. Planning, lesson notes, unlocking and progress. Help. This guide. It opens over the page, so you keep your place."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <table>
+            <thead>
+              <tr>
+                <th>Page</th>
+                <th>What it is for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Home</td>
+                <td>The finished game to play, and the way in to each part</td>
+              </tr>
+              <tr>
+                <td>HTML</td>
+                <td>Lessons 1 to 5 and their new words</td>
+              </tr>
+              <tr>
+                <td>CSS</td>
+                <td>Lessons 6 to 9 and their new words</td>
+              </tr>
+              <tr>
+                <td>JavaScript</td>
+                <td>Lessons 10 to 14 and their new words</td>
+              </tr>
+              <tr>
+                <td>Word wall</td>
+                <td>Every new word, with its meaning and a code example</td>
+              </tr>
+              <tr>
+                <td>Teacher guide</td>
+                <td>Planning, lesson notes, unlocking and progress</td>
+              </tr>
+              <tr>
+                <td>Help</td>
+                <td>This guide. It opens over the page, so you keep your place</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+        <details>
+          <summary>The five parts of a lesson</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="Part. Time. What happens. Spark. 5 min. Compare the page before and after. Question. 5 min. Learn how the code works, then tap a quiz answer. Make. 25 min. Type three short pieces of code. Check. 5 min. See which steps work. Reflect. 5 min. Tap a face, then show someone the page. Start timer shows a shrinking bar for the part you are on."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <table>
+            <thead>
+              <tr>
+                <th>Part</th>
+                <th>Time</th>
+                <th>What happens</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Spark</td>
+                <td>5 min</td>
+                <td>Compare the page before and after</td>
+              </tr>
+              <tr>
+                <td>Question</td>
+                <td>5 min</td>
+                <td>Learn how the code works, then tap a quiz answer</td>
+              </tr>
+              <tr>
+                <td>Make</td>
+                <td>25 min</td>
+                <td>Type three short pieces of code</td>
+              </tr>
+              <tr>
+                <td>Check</td>
+                <td>5 min</td>
+                <td>See which steps work</td>
+              </tr>
+              <tr>
+                <td>Reflect</td>
+                <td>5 min</td>
+                <td>Tap a face, then show someone the page</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Start timer</strong> shows a shrinking bar for the part you are on.</p>
+        </details>
+        <details>
+          <summary>The lessons</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say=". Lesson. Language. 1. Your first heading. HTML. 2. Add some words. HTML. 3. Add a picture. HTML. 4. Make a list. HTML. 5. Add a button. HTML. 6. Add colour. CSS. 7. Change the letters. CSS. 8. Style the button. CSS. 9. Put it in the middle. CSS. 10. Make the button work. JavaScript. 11. Count the score. JavaScript. 12. Win the game. JavaScript. 13. Make it move. JavaScript. 14. Launch day. JavaScript."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <table>
+            <thead>
+              <tr>
+                <th></th>
+                <th>Lesson</th>
+                <th>Language</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>Your first heading</td>
+                <td>HTML</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Add some words</td>
+                <td>HTML</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Add a picture</td>
+                <td>HTML</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>Make a list</td>
+                <td>HTML</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>Add a button</td>
+                <td>HTML</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>Add colour</td>
+                <td>CSS</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>Change the letters</td>
+                <td>CSS</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>Style the button</td>
+                <td>CSS</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>Put it in the middle</td>
+                <td>CSS</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>Make the button work</td>
+                <td>JavaScript</td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>Count the score</td>
+                <td>JavaScript</td>
+              </tr>
+              <tr>
+                <td>12</td>
+                <td>Win the game</td>
+                <td>JavaScript</td>
+              </tr>
+              <tr>
+                <td>13</td>
+                <td>Make it move</td>
+                <td>JavaScript</td>
+              </tr>
+              <tr>
+                <td>14</td>
+                <td>Launch day</td>
+                <td>JavaScript</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+        <details>
+          <summary>My view</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="My view, at the top, changes how the course looks and sounds. Text size: normal, big or very big. Background: normal, cream, blue, pink, mint or dark. More space between words, and a slower reading voice. One thing at a time shows one card or step. Show everything shows the full page. Each device remembers its own choices."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <ul>
+            <li><strong>My view</strong>, at the top, changes how the course looks and sounds.</li>
+            <li>Text size: normal, big or very big.</li>
+            <li>Background: normal, cream, blue, pink, mint or dark.</li>
+            <li>More space between words, and a slower reading voice.</li>
+            <li>
+              <strong>One thing at a time</strong> shows one card or step.
+              <strong>Show everything</strong> shows the full page.
+            </li>
+            <li>Each device remembers its own choices.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Locked lessons</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="Lessons 2 to 14 start locked. Each one opens when the lesson before it has all three ticks. Finished lessons stay open, so students can go back to them. To open more, go to the Teacher guide and find “Unlock lessons on this device”. If a student missed a lesson, unlock the next one, then press “Use a ready-made page”."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <ul>
+            <li>
+              Lessons 2 to 14 start locked. Each one opens when the lesson before it has all three ticks.
+            </li>
+            <li>Finished lessons stay open, so students can go back to them.</li>
+            <li>To open more, go to the Teacher guide and find “Unlock lessons on this device”.</li>
+            <li>If a student missed a lesson, unlock the next one, then press “Use a ready-made page”.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Planning the course</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="14 lessons of 45 minutes. That is 7 weeks at two lessons a week. Everyone works on “Type it”. Quicker students can choose “Go further”, which adds one new idea each time. They don’t need it to unlock the next lesson."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <ul>
+            <li>14 lessons of 45 minutes. That is 7 weeks at two lessons a week.</li>
+            <li>Everyone works on “Type it”.</li>
+            <li>
+              Quicker students can choose “Go further”, which adds one new idea each time. They don’t need it
+              to unlock the next lesson.
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>Buttons on the code editor</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="Button. What it does. open angle bracket close angle bracket speech marks open curly bracket and others. Types that symbol. Undo. Goes back one change. Start again. Goes back to the page as it was before this lesson. Use a ready-made page. Fills in all the earlier code, for a student who was absent. Copy and paste are switched off, so students type the code themselves."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <table>
+            <thead>
+              <tr>
+                <th>Button</th>
+                <th>What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;</code> <code>&gt;</code> <code>"</code> <code>{</code> and others</td>
+                <td>Types that symbol</td>
+              </tr>
+              <tr>
+                <td>Undo</td>
+                <td>Goes back one change</td>
+              </tr>
+              <tr>
+                <td>Start again</td>
+                <td>Goes back to the page as it was before this lesson</td>
+              </tr>
+              <tr>
+                <td>Use a ready-made page</td>
+                <td>Fills in all the earlier code, for a student who was absent</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>Copy and paste are switched off, so students type the code themselves.</p>
+        </details>
+        <details>
+          <summary>Saving work</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="Work saves by itself, in that browser on that device only. Each student needs the same device and browser every lesson. If two students share a device, they will open each other&#x27;s code. Safari on iPads may delete saved work if the page is not used for about a week, such as over a holiday. Take a screenshot of the Check page to keep as evidence. Clear all work on this device is at the bottom of the Teacher guide. Use it only when the course is finished. It cannot be undone."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <ul>
+            <li>Work saves by itself, in that browser on that device only.</li>
+            <li>Each student needs the same device and browser every lesson.</li>
+            <li>If two students share a device, they will open each other's code.</li>
+            <li>
+              Safari on iPads may delete saved work if the page is not used for about a week, such as over a
+              holiday.
+            </li>
+            <li>Take a screenshot of the <strong>Check</strong> page to keep as evidence.</li>
+            <li>
+              <strong>Clear all work on this device</strong> is at the bottom of the Teacher guide. Use it
+              only when the course is finished. It cannot be undone.
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>Supporting students</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="Use “Watch it run” in every lesson to go through the code bit by bit. The Teacher guide has a short activity for each lesson. Speaker buttons read the instructions, explanations and new words aloud. For students who cannot read yet, match the example with them, letter by letter. Give extra time, or unlock the next lesson, if three steps is too much. Short of time? In Question, use just the real-life comparison and the code parts."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <ul>
+            <li>Speaker buttons read the instructions, explanations and new words aloud.</li>
+            <li>For students who cannot read yet, match the example with them, letter by letter.</li>
+            <li>Give extra time, or unlock the next lesson, if three steps is too much.</li>
+            <li>Short of time? In Question, use just the real-life comparison and the code parts.</li>
+            <li>
+              Use “Watch it run” in every lesson to go through the code bit by bit. The Teacher guide has a
+              short activity for each lesson.
+            </li>
+          </ul>
+        </details>
+        <details>
+          <summary>Before the first lesson</summary>
+          <button
+            class="say"
+            type="button"
+            aria-label="Read aloud"
+            data-say="Share the course so students can open it. Open it on a school iPad and type one step. Test a speaker button with the volume up. Decide which device each student will use."
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 9v6h4l6 5V4L7 9zM15.500 8.500a5 5 0 010 7l1.400 1.400a7 7 0 000-9.800zM18.300 5.700a9 9 0 010 12.600l1.400 1.400a11 11 0 000-15.400z"
+              />
+            </svg>
+          </button>
+          <ul>
+            <li>Share the course so students can open it</li>
+            <li>Open it on a school iPad and type one step</li>
+            <li>Test a speaker button with the volume up</li>
+            <li>Decide which device each student will use</li>
+          </ul>
+        </details>
+      </div>
+    </dialog>
+
+    <main id="home">
+      <section class="band green">
+        <div class="in hero">
+          <div>
+            <h1>Build your own game</h1>
+            <p>14 lessons. One game. You write the code in HTML, CSS and JavaScript.</p>
+            <p>This is the finished game. Tap it and try to win.</p>
+            <div class="row"><a class="btn go" id="cont" href="#lesson-1">Start lesson 1</a></div>
+          </div>
+          <div class="pad">
+            <iframe
+              id="demo"
+              title="The finished rocket game, ready to play"
+              sandbox="allow-scripts"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+      <section class="band"><div class="in" id="list"></div></section>
+    </main>
+
+    <main id="part" hidden>
+      <section class="band green">
+        <div class="in hero">
+          <div>
+            <h1 id="pt"></h1>
+            <div id="pd"></div>
+            <div class="row" id="pgo"></div>
+          </div>
+          <div class="pad">
+            <iframe id="pdemo" title="The page at the end of this part" sandbox="allow-scripts"></iframe>
+          </div>
+        </div>
+      </section>
+      <section class="band">
+        <div class="in">
+          <div id="locked" role="status" hidden><p></p></div>
+          <h2>Lessons</h2>
+          <div id="plist"></div>
+          <h2>New words</h2>
+          <div class="ww" id="pwords"></div>
+          <div class="end" id="pend"></div>
+        </div>
+      </section>
+    </main>
+
+    <main id="lesson" hidden>
+      <section class="band green" style="padding-block:24px">
+        <div class="in">
+          <div class="top">
+            <h1 id="lt"></h1>
+            <button id="timer">Start timer</button>
+          </div>
+          <div class="ph" id="ph"></div>
+          <div class="time" id="time" hidden><i></i></div>
+        </div>
+      </section>
+      <section class="band"><div class="in" id="stage"></div></section>
+    </main>
+
+    <main id="words" hidden>
+      <section class="band green">
+        <div class="in">
+          <h1>Word wall</h1>
+          <p>New words from every lesson. Tap the speaker to hear one.</p>
+        </div>
+      </section>
+      <section class="band"><div class="in" id="wall"></div></section>
+    </main>
+
+    <main id="teacher" hidden>
+      <section class="band green">
+        <div class="in">
+          <h1>Teacher guide</h1>
+          <p>
+            A Year 9 course of 14 lessons. Students type all the code themselves and finish with a working
+            game.
+          </p>
+        </div>
+      </section>
+      <section class="band">
+        <div class="in">
+          <div class="rt">
+            <div>
+              <h2>Planning the course</h2>
+              <p>14 lessons of 45 minutes: 7 weeks at two lessons a week.</p>
+              <p>
+                Stay on “Type it”. If three steps is too much, carry the lesson on next time, or unlock the
+                next one lower down this page. Lesson 1 starts blank, and each later lesson opens with the
+                student’s own code. If someone was absent or has a gap, “Use a ready-made page” fills in the
+                earlier code.
+              </p>
+            </div>
+            <div>
+              <h2>Stretch</h2>
+              <p>
+                Quicker students can choose “Go further”. It adds one new idea to type in each lesson, and
+                “Know more” opens by itself with extra theory. They don’t need it to unlock the next lesson.
+              </p>
+              <p>
+                In Lesson 14, it asks them to remix the game with a new colour, picture and winning score.
+              </p>
+            </div>
+          </div>
+          <h2 style="margin-top:32px">Each 45-minute lesson</h2>
+          <div class="tm">
+            <div style="flex:7"><b>Spark, 5</b>See before and after.</div>
+            <div style="flex:7"><b>Question, 5</b>Learn how it works, then tap an answer.</div>
+            <div style="flex:22"><b>Make, 25</b>Three steps, with a live preview.</div>
+            <div style="flex:7"><b>Check, 5</b>The page ticks what works.</div>
+            <div style="flex:7"><b>Reflect, 5</b>Tap a face. No writing.</div>
+          </div>
+          <div class="rt">
+            <div>
+              <h2>Explaining the code</h2>
+              <p>
+                Every lesson has a <b>Watch it run</b> card. Show it on the class screen and press the gold
+                button to go through the code bit by bit. Ask “What will happen now?” before each press.
+              </p>
+              <p>
+                Act it out first, then watch it run, then type it. Each lesson has a short activity in its
+                notes below, using everyday things such as a bag, two boxes, or a cup and ten counters.
+              </p>
+              <h2>Built-in support</h2>
+              <p><b>One thing at a time.</b> Question shows one card, and Make shows one step.</p>
+              <p>
+                <b>Show my mistake.</b> This turns the missing parts of the code gold, so students can fix it
+                themselves.
+              </p>
+              <p>
+                <b>My view.</b> Students choose text size, background colour, spacing and a slower voice. It
+                is saved on their device. “Show everything” brings back the full page.
+              </p>
+              <h2>Two ways to work</h2>
+              <p>
+                <b>Type it.</b> The student reads a short example and types it into the editor. A tick appears
+                when the code is right. Copy and paste are switched off.
+              </p>
+              <p><b>Go further.</b> The same three steps plus one new idea to type.</p>
+            </div>
+            <div>
+              <h2>Theory in each lesson</h2>
+              <p>
+                The Question page opens with how the code works, a real-life comparison and the code part by
+                part. In Make, every step says what its code does. “Know more” has extra theory for students
+                who want it.
+              </p>
+              <p>
+                If the talking runs over 5 minutes, use the comparison and the code parts, and leave “Know
+                more” for later.
+              </p>
+              <h2>Access and evidence</h2>
+              <p>
+                For students who can’t read yet, match the example letter by letter with an adult. The key row
+                under the editor has the tricky symbols. Speaker buttons read instructions aloud, on devices
+                with a built-in voice. Test one on a school iPad with the volume up.
+              </p>
+              <p>
+                Work saves in this browser on this device only. Take a screenshot of the Check page as
+                evidence, or listen to a spoken explanation. Each student needs the same device every lesson,
+                because their code carries on from it. Don’t clear the work below until the course is
+                finished.
+              </p>
+            </div>
+          </div>
+          <h2 style="margin-top:32px">Lesson notes</h2>
+          <div id="plans"></div>
+          <h2 style="margin-top:44px">Unlock lessons on this device</h2>
+          <p>
+            Each lesson opens when the one before has all three ticks. If a student was absent or needs to
+            move on, open more lessons here. They can then press “Use a ready-made page” to fill in the code
+            they missed.
+          </p>
+          <div class="row">
+            <label for="open">Open up to</label
+            ><select id="open"></select
+            ><span id="opened" role="status"></span>
+          </div>
+          <h2 style="margin-top:44px">Progress on this device</h2>
+          <div class="log" id="log"></div>
+          <div class="row" style="margin-top:24px">
+            <button id="wipe">Clear all work on this device</button
+            ><button id="wipe2" class="go" hidden>Yes, clear everything</button
+            ><button id="wipe0" hidden>Keep it</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="band green">
+      <div class="in">Flying Leaf Creative Media Lab, Oak Hill School<br />Enjoy · Aspire · Achieve</div>
+    </footer>
+
+    <script src="js/pictures.js"></script>
+    <script src="js/lessons.js"></script>
+    <script src="js/theory.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
